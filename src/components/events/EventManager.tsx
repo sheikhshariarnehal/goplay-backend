@@ -6,6 +6,7 @@ import { AlertCircle, Check, Trash2, CheckCircle, Calendar } from 'lucide-react'
 import 'flag-icons/css/flag-icons.min.css';
 
 import EventHeader from './EventHeader';
+import EventsEndpointCard from './EventsEndpointCard';
 import EventFilters from './EventFilters';
 import EventTable from './EventTable';
 import EventCard from './EventCard';
@@ -296,6 +297,9 @@ export default function EventManager({ adminToken, onRefreshStats }: EventManage
     <div className="space-y-5">
       {/* Header */}
       <EventHeader events={events} onScheduleNew={openNewForm} />
+
+      {/* Admin Live Events Domain Config */}
+      <EventsEndpointCard supabaseAdmin={supabaseAdmin} onNotify={notify} />
 
       {/* Notifications */}
       {error && (
